@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Details</title>
+    <link rel="stylesheet" href="./public/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Content Details</h1>
+    </header>
+    <main>
+        <article>
+            <h2><%= content.title %></h2>
+            <p><%= content.body %></p>
+            <p><strong>Author ID:</strong> <%= content.authorId %></p>
+            <p><strong>Category:</strong> <%= content.category %></p>
+            <p><strong>Created At:</strong> <%= content.createdAt %></p>
+            <p><strong>Updated At:</strong> <%= content.updatedAt %></p>
+        </article>
+    </main>
+    <footer>
+        <p>&copy; 2024 Your Website</p>
+    </footer>
+</body>
+</html>

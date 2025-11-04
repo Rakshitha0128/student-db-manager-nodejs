@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Management System</title>
+    <link rel="stylesheet" href="/public/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/content">Content</a></li>
+                <li><a href="/tags">Tags</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <% if (user) { %>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login">Login</a></li>
+                <% } %>
+            </ul>
+        </nav>
+        <h1>Welcome to the Content Management System</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Content</h2>
+            <% if (content && content.length > 0) { %>
+                <ul>
+                    <% content.forEach(function(item) { %>
+                        <li><a href="/content/<%= item.id %>"><%= item.title %></a></li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No content available.</p>
+            <% } %>
+            <a href="/content/new">Add New Content</a>
+        </section>
+
+        <section>
+            <h2>Users</h2>
+            <% if (users && users.length > 0) { %>
+                <ul>
+                    <% users.forEach(function(user) { %>
+                        <li><a href="/user/<%= user.id %>"><%= user.username %></a></li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No users found.</p>
+            <% } %>
+            <a href="/user/new">Add New User</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Content Management System. All rights reserved.</p>
+        <!-- Dummy contact info -->
+        <section id="contact-info">
+            <h3>Contact Us</h3>
+            <p>Email: contact@cms.com</p>
+            <p>Phone: +1 (555) 123-4567</p>
+            <p>Address: 123 CMS Street, Web City, Internet</p>
+        </section>
+        <!-- Dummy social media links -->
+        <section id="social-media">
+            <h3>Follow Us</h3>
+            <a href="https://facebook.com/cms" target="_blank">Facebook</a> |
+            <a href="https://twitter.com/cms" target="_blank">Twitter</a> |
+            <a href="https://instagram.com/cms" target="_blank">Instagram</a>
+        </section>
+    </footer>
+</body>
+</html>

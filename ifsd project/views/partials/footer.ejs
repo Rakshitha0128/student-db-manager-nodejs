@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CMS</title>
+    <link rel="stylesheet" href="./public/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/content">Content</a></li>
+                <li><a href="/user">Users</a></li>
+                <% if (user) { %>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login">Login</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <% if (page === 'home') { %>
+            <section id="home">
+                <h1>Welcome to My CMS</h1>
+                <p>This is the home page. Here, you can find an overview of the site.</p>
+            </section>
+        <% } else if (page === 'content') { %>
+            <section id="content">
+                <h1>Content Management</h1>
+                <p>Manage your articles, posts, and other content here.</p>
+                <ul>
+                    <li><a href="/content/new">Add New Content</a></li>
+                    <li><a href="/content/edit">Edit Existing Content</a></li>
+                    <li><a href="/content/delete">Delete Content</a></li>
+                </ul>
+            </section>
+        <% } else if (page === 'user') { %>
+            <section id="users">
+                <h1>User Management</h1>
+                <p>Manage your users here.</p>
+                <ul>
+                    <li><a href="/user/new">Add New User</a></li>
+                    <li><a href="/user/edit">Edit User</a></li>
+                    <li><a href="/user/delete">Delete User</a></li>
+                </ul>
+            </section>
+        <% } else if (page === 'login') { %>
+            <section id="login">
+                <h1>Login</h1>
+                <form action="/login" method="POST">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                    <br>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                    <br>
+                    <button type="submit">Login</button>
+                </form>
+            </section>
+        <% } %>
+    </main>
+    <footer>
+        <p>&copy; 2024 My CMS. All rights reserved.</p>
+        <h3>Add a Comment</h3>
+        <form action="/comment" method="post">
+            <input type="hidden" name="content_id" value="<%= content.id %>">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br>
+            <label for="comment">Comment:</label>
+            <textarea id="comment" name="comment" required></textarea><br>
+            <button type="submit">Submit</button>
+        </form>
+        <!-- Dummy contact info -->
+        <section id="contact-info">
+            <h3>Contact Us</h3>
+            <p>Email: contact@mycms.com</p>
+            <p>Phone: +1 (555) 123-4567</p>
+            <p>Address: 123 CMS Street, Web City, Internet</p>
+        </section>
+        <!-- Dummy social media links -->
+        <section id="social-media">
+            <h3>Follow Us</h3>
+            <a href="https://facebook.com/mycms" target="_blank">Facebook</a> |
+            <a href="https://twitter.com/mycms" target="_blank">Twitter</a> |
+            <a href="https://instagram.com/mycms" target="_blank">Instagram</a>
+        </section>
+    </footer>
+</body>
+</html>
+

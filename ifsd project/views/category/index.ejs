@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+    <link rel="stylesheet" href="./public/css/styles.css">
+</head>
+
+<body>
+    <h1>Categories</h1>
+    <ul>
+        <% categories.forEach(category => { %>
+            <li><a href="/category/<%= category.id %>"><%= category.name %></a></li>
+        <% }); %>
+    </ul>
+    <a href="/category/new">Add New Category</a>
+
+    <!-- Dummy Data for categories -->
+    <% const categories = [
+        { id: 1, name: 'Category 1' },
+        { id: 2, name: 'Category 2' },
+        { id: 3, name: 'Category 3' }
+    ]; %>
+
+</body>
+
+</html>

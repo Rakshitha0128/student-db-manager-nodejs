@@ -1,0 +1,57 @@
+<!-- views/tag/single.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tag Details</title>
+    <link rel="stylesheet" type="text/css" href="/public/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/content">Content</a></li>
+                <li><a href="/user">Users</a></li>
+                <li><a href="/tags">Tags</a></li>
+                <% if (user) { %>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login">Login</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Tag Details</h1>
+        <div class="tag-details">
+            <p><strong>ID:</strong> <%= tag.id %></p>
+            <p><strong>Name:</strong> <%= tag.name %></p>
+            <p><strong>Description:</strong> <%= tag.description %></p>
+            <p><strong>Created At:</strong> <%= tag.createdAt.toDateString() %></p>
+            <p><strong>Updated At:</strong> <%= tag.updatedAt.toDateString() %></p>
+        </div>
+        <a href="/tags">Back to Tags</a>
+    </main>
+    <footer>
+        <p>&copy; 2024 My CMS. All rights reserved.</p>
+        <!-- Dummy contact info -->
+        <section id="contact-info">
+            <h3>Contact Us</h3>
+            <p>Email: contact@mycms.com</p>
+            <p>Phone: +1 (555) 123-4567</p>
+            <p>Address: 123 CMS Street, Web City, Internet</p>
+        </section>
+        <!-- Dummy social media links -->
+        <section id="social-media">
+            <h3>Follow Us</h3>
+            <a href="https://facebook.com/mycms" target="_blank">Facebook</a> |
+            <a href="https://twitter.com/mycms" target="_blank">Twitter</a> |
+            <a href="https://instagram.com/mycms" target="_blank">Instagram</a>
+        </section>
+    </footer>
+</body>
+</html>

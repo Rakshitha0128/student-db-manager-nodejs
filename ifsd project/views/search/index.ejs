@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<h1>Search Results</h1>
+
+<form action="/search" method="GET">
+    <input type="text" name="query" placeholder="Search...">
+    <button type="submit">Search</button>
+</form>
+
+<% if (results && results.length > 0) { %>
+    <ul>
+        <% results.forEach(result => { %>
+            <li><a href="/content/<%= result.id %>"><%= result.title %></a></li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p>No results found.</p>
+<% } %>
+
+<%- include('../partials/footer') %>

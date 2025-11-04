@@ -1,0 +1,45 @@
+<!-- views/comment/list.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment List</title>
+    <link rel="stylesheet" href="/public/css/styles.css">
+</head>
+<body>
+    <h1>Comment List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Content ID</th>
+                <th>User ID</th>
+                <th>Comment Text</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% comments.forEach(function(comment) { %>
+                <tr>
+                    <td><%= comment.id %></td>
+                    <td><%= comment.content_id %></td>
+                    <td><%= comment.user_id %></td>
+                    <td><%= comment.comment_text %></td>
+                    <td><%= comment.created_at %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+    <!-- Dummy data for comments -->
+    <% const comments = [
+        { id: 1, content_id: 1, user_id: 1, comment_text: 'This is a comment.', created_at: '2024-05-18 10:00:00' },
+        { id: 2, content_id: 1, user_id: 2, comment_text: 'Another comment here.', created_at: '2024-05-18 10:15:00' },
+        { id: 3, content_id: 2, user_id: 3, comment_text: 'Yet another comment.', created_at: '2024-05-18 10:30:00' }
+    ]; %>
+
+</body>
+</html>

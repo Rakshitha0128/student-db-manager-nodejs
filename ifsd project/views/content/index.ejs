@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content List</title>
+    <link rel="stylesheet" href="./public/css/styles.css"> <!-- Optional: Link to your CSS file -->
+</head>
+<body>
+    <h1>Content List</h1>
+    <ul>
+        <% if (contents.length > 0) { %>
+            <% contents.forEach(function(content) { %>
+                <li>
+                    <h2><a href="/content/<%= content.id %>"><%= content.title %></a></h2>
+                    <p><%= content.body %></p>
+                </li>
+            <% }); %>
+        <% } else { %>
+            <li>No content available.</li>
+        <% } %>
+    </ul>
+</body>
+</html>
